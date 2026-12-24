@@ -1,13 +1,11 @@
 {
   "meta": {
-    "version": "PTDL_v2"
+    "version": "PTDL_v1"
   },
   "author": "skeptikal076@users.noreply.github.com",
   "name": "SPECT-BOT V4 (whatsmeow sidecar)",
   "description": "WhatsApp bot: Go whatsmeow sidecar + Python client. Multi-arch image (amd64/arm64). View-once reveal (,vv) with persistent on-disk cache.",
-  "docker_images": [
-    "ghcr.io/skeptikal076/spect-bot-v4:latest"
-  ],
+  "image": "ghcr.io/skeptikal076/spect-bot-v4:latest",
   "config": {
     "files": {},
     "startup": "./start.sh",
