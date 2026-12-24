@@ -15,6 +15,13 @@
     "logs": "/app/logs",
     "args": []
   },
+  "scripts": {
+    "installation": {
+      "script": "",
+      "entrypoint": "./start.sh",
+      "container": ""
+    }
+  },
   "oom_disabled": false,
   "memory": 1024,
   "swap": -1,
