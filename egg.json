@@ -1,0 +1,39 @@
+{
+  "name": "SPECT-BOT V4 (whatsmeow sidecar)",
+  "description": "WhatsApp bot: Go whatsmeow sidecar + Python client. Multi-arch image (amd64/arm64). View-once reveal (,vv) with persistent on-disk cache.",
+  "docker": {
+    "image": "ghcr.io/skeptikal076/spect-bot-v4:latest"
+  },
+  "startup": "./start.sh",
+  "stop": "stop",
+  "oom_disabled": false,
+  "memory": 1024,
+  "swap": 512,
+  "cpu": 1,
+  "disk": 2048,
+  "io": 500,
+  "temporary": false,
+  "preserve_files": [
+    "/app/data",
+    "/app/logs"
+  ],
+  "environment": [
+    {"env": "SIDECAR_PLATFORM", "description": "Companion identity: android (receives view-once media) or web.", "value": "android"},
+    {"env": "SIDECAR_PORT", "description": "Loopback port the Python bot talks to the sidecar on.", "value": "18080"},
+    {"env": "SIDECAR_TOKEN", "description": "Shared token between bot and sidecar. Left empty = start.sh generates one per run.", "value": ""},
+    {"env": "SIDECAR_AUTOSTART", "description": "1 = Python spawns the sidecar if none is answering.", "value": "1"},
+    {"env": "BOT_DATA_DIR", "description": "Writable dir for bot.db + session db + view-once cache. Keep persistent.", "value": "/app/data"},
+    {"env": "BOT_NAME", "description": "Bot display name.", "value": "APEX MD"},
+    {"env": "BOT_VERSION", "description": "Bot version.", "value": "1.2.0"},
+    {"env": "COMMAND_PREFIX", "description": "Default command prefix.", "value": "!"},
+    {"env": "OWNER_NUMBERS", "description": "Comma-separated owner numbers (without @s.whatsapp.net).", "value": ""},
+    {"env": "OWNER_LIDS", "description": "Comma-separated owner LIDs.", "value": ""},
+    {"env": "BOT_NUMBER", "description": "Bot's own phone number (without @s.whatsapp.net).", "value": ""},
+    {"env": "BOT_LID", "description": "Bot's own LID.", "value": ""},
+    {"env": "GEMINI_API_KEY", "description": "Enables AI commands.", "value": ""},
+    {"env": "NSFW_BACKEND", "description": "Media guard backend (onnx / remote).", "value": ""}
+  ],
+  "directories": ["/app/data", "/app/logs"],
+  "files": [],
+  "config": {"files": {}, "args": []}
+}
