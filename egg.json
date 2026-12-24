@@ -8,10 +8,13 @@
   "docker_images": [
     "ghcr.io/skeptikal076/spect-bot-v4:latest"
   ],
-  "config_files": "{}",
-  "config_startup": "\"./start.sh\"",
-  "config_logs": "\"/app/logs\"",
-  "config_stop": "stop",
+  "config": {
+    "files": {},
+    "startup": "./start.sh",
+    "stop": "stop",
+    "logs": "/app/logs",
+    "args": []
+  },
   "oom_disabled": false,
   "memory": 1024,
   "swap": -1,
